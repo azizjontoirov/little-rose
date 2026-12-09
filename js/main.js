@@ -291,6 +291,7 @@ class RomanticGiftApp {
       this.dom.portraitCounter.textContent = `${this.currentPhotoIndex + 1} / ${total}`;
       this.dom.portraitCounter.hidden = false;
     } else {
+      this.dom.portraitCounter.textContent = '';
       this.dom.portraitCounter.hidden = true;
     }
   }

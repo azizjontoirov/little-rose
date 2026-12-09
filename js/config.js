@@ -8,8 +8,6 @@ export const CONFIG = Object.freeze({
 
   // Auto-discovered from ./images/
   images: [
-    './images/photo_2026-12-09_21-48-44.jpg',
-    './images/photo_2026-12-09_21-48-58.jpg',
     './images/photo_2026-12-09_21-49-03.jpg',
   ],
 
