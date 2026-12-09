@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f171e">
+  <meta name="description" content="Something small that stays — for Sevara, from Azizjon.">
+  <title>For Sevara ✨</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div id="app" class="app" data-state="INTRO">
+    <!-- Persistent Ambient Cosmic Starfield -->
+    <canvas id="starfield-canvas" class="canvas-layer canvas-starfield" aria-hidden="true"></canvas>
+
+    <!-- Main Interactive Galaxy & Portrait Canvas -->
+    <canvas id="particle-canvas" class="canvas-layer canvas-particles" aria-label="Interactive stardust galaxy and portrait"></canvas>
+
+    <!-- Optional Audio Toggle (shown only when audio is configured & loaded) -->
+    <button
+      id="audio-toggle"
+      class="audio-toggle"
+      type="button"
+      aria-label="Toggle background music"
+      aria-pressed="false"
+      hidden
+    >
+      <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+
+    <!-- SCENE 1: INTRO -->
+    <section id="scene-intro" class="scene scene-intro is-active" aria-live="polite">
+      <div class="intro-content">
+        <p id="intro-text" class="intro-text">something for you, Sevara ✨</p>
+      </div>
+    </section>
+
+    <!-- SCENE 2: 3D WAX-SEALED ENVELOPE -->
+    <section id="scene-envelope" class="scene scene-envelope" aria-hidden="true">
+      <div class="envelope-stage">
+        <div class="envelope-aura" aria-hidden="true"></div>
+
+        <button
+          id="envelope-trigger"
+          class="envelope-wrapper"
+          type="button"
+          aria-label="Open envelope for Sevara"
+        >
+          <div id="envelope-3d" class="envelope">
+            <!-- Envelope Back Interior -->
+            <div class="envelope-back"></div>
+
+            <!-- Rising Folded Cream Letter Preview -->
+            <div class="envelope-letter-preview" aria-hidden="true">
+              <div class="preview-crease"></div>
+              <div class="preview-lines">
+                <span class="preview-title">Sevara, this is for you</span>
+                <span class="preview-line w-85"></span>
+                <span class="preview-line w-70"></span>
+                <span class="preview-line w-80"></span>
+                <span class="preview-line w-55"></span>
+              </div>
+            </div>
+
+            <!-- Front Envelope Pocket (Left, Right, Bottom Flaps) -->
+            <div class="envelope-pocket" aria-hidden="true">
+              <div class="flap-left"></div>
+              <div class="flap-right"></div>
+              <div class="flap-bottom"></div>
+              <span class="envelope-recipient">Sevara</span>
+            </div>
+
+            <!-- Top 3D Rotating Flap + Wax Seal -->
+            <div class="envelope-flap-top" aria-hidden="true">
+              <div class="flap-top-front"></div>
+              <div class="flap-top-back"></div>
+              <div class="wax-seal">
+                <span class="wax-seal-ring"></span>
+                <span class="wax-seal-letter">S</span>
+              </div>
+            </div>
+          </div>
+        </button>
+
+        <p id="envelope-caption" class="envelope-caption">open me</p>
+      </div>
+    </section>
+
+    <!-- SCENE 3: HANDWRITTEN LETTER -->
+    <section id="scene-letter" class="scene scene-letter" aria-hidden="true">
+      <div class="letter-container">
+        <article
+          id="letter-card"
+          class="letter-card"
+          role="region"
+          aria-label="A letter for Sevara"
+          tabindex="0"
+        >
+          <div class="letter-fold-crease" aria-hidden="true"></div>
+          <div id="letter-scroll" class="letter-scroll">
+            <h1 id="letter-title" class="letter-title"></h1>
+            <div id="letter-body" class="letter-body"></div>
+            <p id="letter-signature" class="letter-signature"></p>
+          </div>
+        </article>
+
+        <div id="letter-action" class="letter-action">
+          <button id="letter-continue-btn" class="glow-pill-btn" type="button">
+            <span>tap if you want to see ✨</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 4 & 5: GALAXY & PORTRAIT OVERLAYS -->
+    <section id="scene-cosmos" class="scene scene-cosmos" aria-hidden="true">
+      <!-- Galaxy Prompt & Reveal CTA -->
+      <div id="galaxy-controls" class="cosmos-center-ui galaxy-controls">
+        <p class="cosmos-hint spin-hint">spin the galaxy</p>
+        <button id="galaxy-tap-btn" class="glow-pill-btn tap-btn" type="button">
+          <span>Tap!</span>
+        </button>
+      </div>
+
+      <!-- Portrait Handwritten Caption -->
+      <div id="portrait-caption" class="cosmos-center-ui portrait-caption" aria-live="polite">
+        <h2 id="portrait-name" class="portrait-name">Sevara</h2>
+        <p id="portrait-subtitle" class="portrait-subtitle">my planet's rose 🌹</p>
+        <div class="portrait-meta">
+          <p id="portrait-swipe-hint" class="cosmos-hint swipe-hint">swipe sideways to turn back into stars</p>
+          <span id="portrait-counter" class="portrait-counter" hidden>1 / 3</span>
+        </div>
+      </div>
+
+      <!-- Fixed Bottom Action Bar -->
+      <footer id="cosmos-footer" class="cosmos-footer">
+        <button id="share-btn" class="action-pill-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+            <polyline points="16 6 12 2 8 6"></polyline>
+            <line x1="12" y1="2" x2="12" y2="15"></line>
+          </svg>
+          <span>Share</span>
+        </button>
+        <button id="save-btn" class="action-pill-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Save it</span>
+        </button>
+      </footer>
+    </section>
+
+    <!-- Subtle Glass Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
