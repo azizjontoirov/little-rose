@@ -122,7 +122,11 @@ body {
   opacity: 0;
   pointer-events: none;
   touch-action: none;
-  transition: opacity 0.9s var(--ease-smooth);
+  transition: opacity 0.65s var(--ease-smooth);
+}
+
+.canvas-particles.is-visible {
+  opacity: 1;
 }
 
 .app[data-state="GALAXY"] .canvas-particles,
@@ -146,38 +150,56 @@ body {
   top: calc(16px + var(--safe-top));
   right: 16px;
   z-index: 50;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 999px;
-  border: 1px solid rgba(224, 242, 254, 0.16);
-  background: rgba(15, 23, 30, 0.48);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(142, 197, 252, 0.28);
+  background: rgba(15, 23, 30, 0.54);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   color: var(--accent-ice);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   opacity: 0;
-  transform: translateY(-6px);
+  transform: translateY(-6px) scale(0.94);
+  box-shadow:
+    0 6px 18px rgba(4, 9, 15, 0.36),
+    0 0 18px rgba(142, 197, 252, 0.14);
   transition:
-    opacity 0.45s var(--ease-smooth),
+    opacity 0.5s var(--ease-smooth),
     transform 0.45s var(--ease-smooth),
     border-color 0.25s ease,
-    background-color 0.25s ease;
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    color 0.25s ease;
 }
 
 .audio-toggle.is-visible {
-  opacity: 0.85;
-  transform: translateY(0);
+  opacity: 0.9;
+  transform: translateY(0) scale(1);
 }
 
 .audio-toggle:hover,
 .audio-toggle:focus-visible {
   opacity: 1;
-  border-color: rgba(142, 197, 252, 0.42);
-  background: rgba(26, 38, 52, 0.72);
+  border-color: rgba(142, 197, 252, 0.58);
+  background: rgba(26, 38, 52, 0.78);
+  box-shadow:
+    0 8px 22px rgba(4, 9, 15, 0.42),
+    0 0 24px rgba(142, 197, 252, 0.28);
   outline: none;
+}
+
+.audio-toggle:active {
+  transform: scale(0.93);
+}
+
+.audio-toggle.is-muted {
+  color: var(--text-subtle);
+  border-color: rgba(224, 242, 254, 0.14);
+  box-shadow: 0 4px 12px rgba(4, 9, 15, 0.28);
 }
 
 .audio-toggle svg {

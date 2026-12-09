@@ -149,6 +149,7 @@ class RomanticGiftApp {
 
     this.setState(STATES.ENVELOPE);
     this.setSceneActive(this.dom.sceneEnvelope, true);
+    this.audio.showToggleButton();
     this.isTransitioning = false;
   }
 
@@ -167,8 +168,9 @@ class RomanticGiftApp {
     this.dom.envelopeCaption.textContent = CONFIG.envelope.captionOpening;
     this.dom.envelopeCaption.classList.add('is-opening');
 
-    // Unlock optional background music on first user gesture
+    // Unlock background music (0 -> 0.45 over 2s) + play warm harp/chime envelope open SFX
     this.audio.unlockAndPlay();
+    this.audio.playEnvelopeOpen();
 
     // 1. Wax seal dissolves
     this.dom.envelope3D.classList.add('is-unsealing');
@@ -214,17 +216,21 @@ class RomanticGiftApp {
     this.letter.stop();
     this.dom.sceneLetter.classList.add('is-exiting');
 
-    // Guarantee all photos are preloaded & sampled before entering GALAXY
-    await Promise.all([wait(560), this.particles.preloadPortraits()]);
+    // Ensure audio context is active and play airy dove whoosh shimmer immediately
+    this.audio.unlockAndPlay();
+    this.audio.playDoveWhoosh();
 
+    // Ensure all photos are preloaded & sampled before launching the doves into the galaxy
+    await this.particles.preloadPortraits();
+
+    // Reveal particle canvas immediately so the 2.5s glowing doves soar up as the letter dissolves
+    this.dom.particleCanvas.classList.add('is-visible');
+    const entrancePromise = this.particles.enterGalaxy();
+
+    await wait(520);
     this.setSceneActive(this.dom.sceneLetter, false);
     this.setSceneActive(this.dom.sceneCosmos, true);
     this.setState(STATES.GALAXY);
-
-    const entrancePromise = this.particles.enterGalaxy();
-
-    // Bring in bottom actions gently mid-swirl, then unlock & reveal Tap! right as galaxy settles
-    await wait(550);
     this.dom.cosmosFooter.classList.add('is-visible');
 
     await entrancePromise;
@@ -243,6 +249,9 @@ class RomanticGiftApp {
     this.isTransitioning = true;
     this.endPointerDrag();
     this.dom.galaxyControls.classList.remove('is-visible');
+
+    this.audio.unlockAndPlay();
+    this.audio.playPortraitReveal();
 
     await this.particles.morphToPortrait(this.currentPhotoIndex);
 
@@ -263,6 +272,8 @@ class RomanticGiftApp {
     this.isTransitioning = true;
     this.endPointerDrag();
     this.dom.portraitCaption.classList.remove('is-visible');
+
+    this.audio.playSwipeScatter();
 
     await this.particles.scatterToGalaxy(swipeDirection);
 
@@ -293,6 +304,18 @@ class RomanticGiftApp {
     this.dom.galaxyTapBtn.addEventListener('click', () => this.handleGalaxyReveal());
     this.dom.shareBtn.addEventListener('click', () => this.handleShare());
     this.dom.saveBtn.addEventListener('click', () => this.handleSavePortrait());
+
+    // Unlock background music & Web Audio on the very first tap anywhere (excluding mute button)
+    const unlockOnFirstTap = (e) => {
+      if (e.target && e.target.closest && e.target.closest('#audio-toggle')) {
+        return;
+      }
+      this.audio.unlockAndPlay();
+      document.removeEventListener('pointerdown', unlockOnFirstTap);
+      document.removeEventListener('touchstart', unlockOnFirstTap);
+    };
+    document.addEventListener('pointerdown', unlockOnFirstTap, { passive: true });
+    document.addEventListener('touchstart', unlockOnFirstTap, { passive: true });
 
     const canvas = this.dom.particleCanvas;
 

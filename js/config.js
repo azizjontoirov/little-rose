@@ -1,6 +1,6 @@
 /**
  * Application Configuration
- * Relative paths ensure identical behavior on localhost and GitHub Pages subpaths.
+ * Strictly relative paths ensure identical behavior on localhost and GitHub Pages subpaths.
  */
 export const CONFIG = Object.freeze({
   recipient: 'Sevara',
@@ -13,14 +13,13 @@ export const CONFIG = Object.freeze({
     './images/photo_2026-12-09_21-49-03.jpg',
   ],
 
-  // Optional background audio.
-  // Verified ./audio/music.mp3 does not currently exist; keep enabled: false to avoid 404 console errors.
-  // If you add ./audio/music.mp3 later, set enabled: true.
+  // Background music + synthesized Web Audio API sound effects
   audio: {
-    enabled: false,
+    enabled: true,
     src: './audio/music.mp3',
-    targetVolume: 0.34,
-    fadeDurationMs: 2400,
+    targetVolume: 0.45,
+    fadeDurationMs: 2000,
+    sfxMasterVolume: 0.55,
   },
 
   intro: {
@@ -54,9 +53,10 @@ export const CONFIG = Object.freeze({
     swipeHint: 'swipe sideways to turn back into stars',
     swipeThresholdPx: 50,
     spinAccelerateDurationMs: 1100,
-    morphToPortraitDurationMs: 1450,
+    morphToPortraitDurationMs: 1500,
     scatterToGalaxyDurationMs: 1150,
-    galaxyEntranceDurationMs: 1250,
+    doveTransitionDurationMs: 2500,
+    galaxyEntranceDurationMs: 2350,
     exportFilename: 'for-sevara.png',
     shareTitle: 'For Sevara ✨',
     shareText: 'Something small that stays — for Sevara 💙',
@@ -69,14 +69,21 @@ export const CONFIG = Object.freeze({
     sampleHeight: 320,
     scanlineRows: 88,
     scanlineCols: 60,
-    palette: [
-      '#5d94cc',
-      '#7cb4ea',
-      '#8ec5fc',
-      '#b6dcfe',
-      '#d5ecff',
-      '#e0f2fe',
-      '#f4faff',
+    burstDoveCount: 10,
+    burstHeartCount: 16,
+    ambientDoveCount: 3,
+    // Vibrance & brightness boost so photo colors bloom vividly on #0f171e
+    portraitVibranceBoost: 0.18,
+    portraitBrightnessBoost: 1.15,
+    // Cosmic stardust RGB colors for GALAXY state: soft white, pale sky-blue (#8ec5fc), warm gold
+    galaxyColors: [
+      [114, 174, 232], // twilight sky-blue
+      [142, 197, 252], // pale sky-blue #8ec5fc
+      [194, 226, 255], // luminous ice-blue
+      [234, 245, 255], // stardust soft white
+      [255, 252, 245], // warm starlight white
+      [248, 218, 154], // warm cosmic gold
+      [255, 233, 186], // pale champagne gold
     ],
   },
 });
